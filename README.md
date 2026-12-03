@@ -72,7 +72,14 @@ Update the database connection string in `Web.config` to match your local SQL Se
 
 ## Project Screenshots
 
-Screenshots of the application will be added here.
+### Screenshot 1
+![Student Management System Screenshot 1](Screenshot%202026-11-30%20154048.png)
+
+### Screenshot 2
+![Student Management System Screenshot 2](Screenshot%202026-11-30%20154149.png)
+
+### Screenshot 3
+![Student Management System Screenshot 3](Screenshot%202026-11-30%20154209.png)
 
 ## Developer
 
