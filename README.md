@@ -50,9 +50,7 @@ Update the database connection string in `Web.config` to match your local SQL Se
 
 1. Clone this repository:
 
-   ```bash
-   git clone https://github.com/itsdinesh24/StudentManagement-Web.git
-   ```
+   `git clone https://github.com/itsdinesh24/StudentManagement-Web.git`
 
 2. Open the solution file in Visual Studio.
 
