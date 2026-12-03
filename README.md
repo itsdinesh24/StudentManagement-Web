@@ -53,3 +53,27 @@ Update the database connection string in `Web.config` to match your local SQL Se
 
    ```bash
    git clone https://github.com/itsdinesh24/StudentManagement-Web.git
+
+   2. Open the solution file in Visual Studio.
+
+3. Create and configure the required SQL Server database and tables.
+
+4. Copy `Web.config.example` and rename the copy to `Web.config`.
+
+5. Update the connection string with your local SQL Server details.
+
+6. Build the solution.
+
+7. Run the application using Visual Studio.
+
+## Security
+
+- Passwords are hashed using PBKDF2.
+- Session-based authentication is implemented.
+- Local database configuration is excluded from GitHub.
+
+## Developer
+
+**Dinesh**
+
+GitHub: https://github.com/itsdinesh24
