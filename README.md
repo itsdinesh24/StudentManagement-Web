@@ -54,6 +54,8 @@ Update the database connection string in `Web.config` to match your local SQL Se
 
 2. Open the solution file in Visual Studio.
 
+2. Open the solution file in Visual Studio.
+
 3. Create and configure the required SQL Server database and tables.
 
 4. Copy `Web.config.example` and rename the copy to `Web.config`.
