@@ -1,4 +1,3 @@
-
 # Student Management System – ASP.NET Web Forms
 
 A web-based Student Management System developed using ASP.NET Web Forms, C#, ADO.NET and Microsoft SQL Server.
@@ -73,10 +72,12 @@ Update the database connection string in `Web.config` to match your local SQL Se
 - Session-based authentication is implemented.
 - Local database configuration is excluded from GitHub.
 
+## Project Screenshots
+
+Screenshots of the application will be added here.
+
 ## Developer
 
 **Dinesh**
-
-GitHub: https://github.com/itsdinesh24
 
 GitHub: https://github.com/itsdinesh24
