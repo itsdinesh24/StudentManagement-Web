@@ -8,125 +8,181 @@
     <title>Delete Course</title>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        body {
-            background: #F5F7F6;
-            color: #263238;
-        }
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.13), transparent 35%),
+        #0b1020;
+    color: #e5e7eb;
+}
 
-        .header {
-            background: #172B27;
-            color: white;
-            padding: 25px 35px;
-        }
+.header {
+    background: rgba(17, 24, 45, 0.85);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 25px 35px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
 
-        .header h2 {
-            font-size: 25px;
-            margin-bottom: 6px;
-        }
+.header h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
 
-        .header p {
-            color: #D1E5DC;
-            font-size: 14px;
-        }
+.header p {
+    color: #a5b4fc;
+    font-size: 14px;
+}
 
-        .container {
-            display: flex;
-            justify-content: center;
-            padding: 50px 20px;
-        }
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    min-height: calc(100vh - 95px);
+}
 
-        .card {
-            background: white;
-            width: 100%;
-            max-width: 550px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
-        }
+.card {
+    background: rgba(20, 27, 50, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-        .warning {
-            background: #FEF2F2;
-            color: #B91C1C;
-            padding: 15px;
-            border-radius: 7px;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px rgba(124, 58, 237, 0.18);
+}
 
-        .card h2 {
-            color: #172B27;
-            margin-bottom: 20px;
-        }
+.warning {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
 
-        .detail {
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #E5E7EB;
-        }
+.warning strong {
+    color: #f87171;
+    font-size: 16px;
+}
 
-        .detail label {
-            display: block;
-            color: #64748B;
-            font-size: 13px;
-            margin-bottom: 6px;
-        }
+.card h2 {
+    color: #ffffff;
+    margin-bottom: 22px;
+    font-size: 22px;
+}
 
-        .detail span {
-            font-size: 16px;
-            font-weight: 600;
-            color: #263238;
-        }
+.detail {
+    margin-bottom: 18px;
+    padding: 14px 15px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(30, 41, 70, 0.45);
+    border-radius: 9px;
+    transition: background 0.25s ease;
+}
 
-        .button-section {
-            display: flex;
-            gap: 12px;
-            margin-top: 30px;
-        }
+.detail:hover {
+    background: rgba(124, 58, 237, 0.12);
+}
 
-        .delete-btn {
-            background: #DC2626;
-            color: white;
-            border: none;
-            padding: 13px 22px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.detail label {
+    display: block;
+    color: #9ca3af;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
 
-        .delete-btn:hover {
-            background: #B91C1C;
-        }
+.detail span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #67e8f9;
+    word-break: break-word;
+}
 
-        .cancel-btn {
-            background: #E5E7EB;
-            color: #263238;
-            border: none;
-            padding: 13px 22px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.button-section {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
 
-        .cancel-btn:hover {
-            background: #D1D5DB;
-        }
+.delete-btn {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
+}
 
-        @media(max-width: 500px) {
-            .card {
-                padding: 22px;
-            }
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(220, 38, 38, 0.35);
+}
 
-            .button-section {
-                flex-direction: column;
-            }
-        }
+.cancel-btn {
+    background: rgba(100, 116, 139, 0.2);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: rgba(6, 182, 212, 0.15);
+    color: #67e8f9;
+    border-color: #06b6d4;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 500px) {
+    .header {
+        padding: 22px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .button-section {
+        flex-direction: column;
+    }
+
+    .delete-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+}
     </style>
 </head>
 

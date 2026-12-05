@@ -8,109 +8,198 @@
     <title>Delete Student</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
+       * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            margin: 0;
-            padding: 30px;
-            background: #F5F7F6;
-            color: #263238;
-        }
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.20), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(6, 182, 212, 0.16), transparent 35%),
+        #080d1b;
+    color: #e5e7eb;
+}
 
-        .container {
-            max-width: 650px;
-            margin: 40px auto;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
+/* MAIN CONTAINER */
 
-        .header {
-            background: #172B27;
-            color: white;
-            padding: 25px 30px;
-        }
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: rgba(20, 27, 49, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px);
+    transition: box-shadow 0.3s ease;
+}
 
-        .header h2 {
-            margin-bottom: 8px;
-        }
+.container:hover {
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+}
 
-        .header p {
-            color: #D1D5DB;
-        }
+/* HEADER */
 
-        .content {
-            padding: 30px;
-        }
+.header {
+    background: linear-gradient(135deg, #31205f, #172554);
+    color: white;
+    padding: 28px 30px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
 
-        .warning {
-            background: #FEF2F2;
-            color: #B91C1C;
-            border: 1px solid #FECACA;
-            padding: 15px;
-            border-radius: 7px;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
+.header h2 {
+    margin: 0 0 8px;
+    color: #c4b5fd;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
 
-        .student-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+.header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
 
-        .detail label {
-            display: block;
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 6px;
-        }
+/* CONTENT */
 
-        .detail span {
-            font-weight: 600;
-            font-size: 15px;
-            word-break: break-word;
-        }
+.content {
+    padding: 30px;
+}
 
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 30px;
-        }
+/* WARNING MESSAGE */
 
-        .delete-btn {
-            background: #DC2626;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+.warning {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+    font-size: 14px;
+}
 
-        .delete-btn:hover {
-            background: #B91C1C;
-        }
+.warning strong {
+    color: #f87171;
+    font-size: 16px;
+}
 
-        .cancel-btn {
-            background: #E5E7EB;
-            color: #263238;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+/* STUDENT DETAILS */
 
-        @media(max-width: 600px) {
-            .student-details {
-                grid-template-columns: 1fr;
-            }
-        }
+.student-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.detail {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.detail:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-2px);
+}
+
+.detail label {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.detail span {
+    display: block;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 15px;
+    word-break: break-word;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(220, 38, 38, 0.22);
+    transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+}
+
+.cancel-btn {
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: rgba(148, 163, 184, 0.22);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+
+    .content {
+        padding: 22px;
+    }
+
+    .student-details {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .delete-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+
+    .header {
+        padding: 22px;
+    }
+}
     </style>
 </head>
 

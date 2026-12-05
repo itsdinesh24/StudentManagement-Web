@@ -8,123 +8,193 @@
     <title>Edit Course</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        body {
-            background: #F5F7F6;
-            color: #263238;
-        }
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.13), transparent 35%),
+        #0b1020;
+    color: #e5e7eb;
+}
 
-        .header {
-            background: #172B27;
-            color: white;
-            padding: 25px 35px;
-        }
+.header {
+    background: rgba(17, 24, 45, 0.85);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 25px 35px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
 
-        .header h2 {
-            font-size: 25px;
-            margin-bottom: 6px;
-        }
+.header h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
 
-        .header p {
-            color: #D1E5DC;
-            font-size: 14px;
-        }
+.header p {
+    color: #a5b4fc;
+    font-size: 14px;
+}
 
-        .container {
-            max-width: 650px;
-            margin: 45px auto;
-            padding: 0 20px;
-        }
+.container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
 
-        .card {
-            background: white;
-            padding: 35px;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-        }
+.card {
+    background: rgba(20, 27, 50, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-        .card h3 {
-            color: #172B27;
-            font-size: 22px;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #E5E7EB;
-            padding-bottom: 15px;
-        }
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px rgba(124, 58, 237, 0.18);
+}
 
-        .form-group {
-            margin-bottom: 22px;
-        }
+.card h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    padding-bottom: 15px;
+}
 
-        .form-group label {
-            display: block;
-            margin-bottom: 9px;
-            font-weight: bold;
-            color: #374151;
-        }
+.form-group {
+    margin-bottom: 22px;
+}
 
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #D1D5DB;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-        }
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    color: #cbd5e1;
+    font-size: 14px;
+}
 
-        .form-control:focus {
-            border-color: #059669;
-            box-shadow: 0 0 0 2px rgba(5,150,105,0.1);
-        }
+.form-control {
+    width: 100%;
+    padding: 13px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
 
-        .readonly {
-            background: #F3F4F6;
-            color: #64748B;
-            cursor: not-allowed;
-        }
+.form-control::placeholder {
+    color: #64748b;
+}
 
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
+.form-control:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    background: rgba(30, 41, 70, 0.9);
+}
 
-        .update-btn {
-            background: #059669;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.readonly {
+    background: rgba(51, 65, 85, 0.35);
+    color: #67e8f9;
+    cursor: not-allowed;
+    border-color: rgba(6, 182, 212, 0.2);
+}
 
-        .clear-btn {
-            background: #64748B;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
 
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
-            color: #059669;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.update-btn {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.2);
+}
 
-        .back-link:hover {
-            text-decoration: underline;
-        }
+.update-btn:hover {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+}
+
+.clear-btn {
+    background: rgba(100, 116, 139, 0.2);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    padding: 13px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: rgba(6, 182, 212, 0.15);
+    color: #67e8f9;
+    border-color: #06b6d4;
+    transform: translateY(-2px);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #67e8f9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    color: #a5f3fc;
+    transform: translateX(-3px);
+}
+
+@media(max-width: 500px) {
+    .header {
+        padding: 22px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .update-btn,
+    .clear-btn {
+        width: 100%;
+    }
+}
     </style>
 </head>
 

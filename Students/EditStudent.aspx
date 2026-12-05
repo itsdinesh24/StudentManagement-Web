@@ -6,118 +6,204 @@
 <html>
 <head runat="server">
     <title>Update Student</title>
+<style>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+   * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            margin: 0;
-            padding: 30px;
-            background: #F5F7F6;
-            color: #263238;
-        }
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.20), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(6, 182, 212, 0.16), transparent 35%),
+        #080d1b;
+    color: #e5e7eb;
+}
 
-        .form-container {
-            max-width: 750px;
-            margin: 20px auto;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
+/* FORM CONTAINER */
 
-        .header {
-            background: #059669;
-            color: white;
-            padding: 25px 30px;
-        }
+.form-container {
+    max-width: 750px;
+    margin: 20px auto;
+    background: rgba(20, 27, 49, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px);
+}
 
-        .header h2 {
-            margin: 0 0 8px;
-        }
+/* HEADER */
 
-        .header p {
-            margin: 0;
-            opacity: 0.9;
-        }
+.header {
+    background: linear-gradient(135deg, #31205f, #172554);
+    color: white;
+    padding: 28px 30px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
 
-        .form-body {
-            padding: 30px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+.header h2 {
+    margin: 0 0 8px;
+    color: #c4b5fd;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
+.header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
 
-        .form-group label {
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+/* FORM BODY */
 
-        .form-control {
-            padding: 12px;
-            border: 1px solid #D5DDDA;
-            border-radius: 6px;
-            font-size: 14px;
-            width: 100%;
-        }
+.form-body {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
 
-        .form-control:focus {
-            outline: none;
-            border-color: #059669;
-        }
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
 
-        .buttons {
-            grid-column: 1 / 3;
-            display: flex;
-            gap: 12px;
-            margin-top: 10px;
-        }
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #cbd5e1;
+}
 
-        .update-btn {
-            background: #059669;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+/* INPUTS AND DROPDOWNS */
 
-        .clear-btn {
-            background: #E5E7EB;
-            color: #263238;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.form-control {
+    padding: 13px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 9px;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f1f5f9;
+    transition: all 0.3s ease;
+}
 
-        .back-link {
-            display: inline-block;
-            margin: 0 30px 25px;
-            color: #059669;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.form-control:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15),
+                0 0 15px rgba(139, 92, 246, 0.12);
+}
 
-        @media(max-width: 600px) {
-            .form-body {
-                grid-template-columns: 1fr;
-            }
+.form-control:read-only {
+    background: rgba(6, 182, 212, 0.10);
+    color: #67e8f9;
+    border-color: rgba(6, 182, 212, 0.30);
+    font-weight: 600;
+}
 
-            .buttons {
-                grid-column: 1;
-            }
-        }
+input[type="date"] {
+    color-scheme: dark;
+}
+
+select.form-control option {
+    background: #141b31;
+    color: #f1f5f9;
+}
+
+/* BUTTONS */
+
+.buttons {
+    grid-column: 1 / 3;
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.update-btn {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 5px 18px rgba(124, 58, 237, 0.25);
+    transition: all 0.3s ease;
+}
+
+.update-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+}
+
+.clear-btn {
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 13px 28px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: rgba(148, 163, 184, 0.22);
+    transform: translateY(-2px);
+}
+
+/* BACK LINK */
+
+.back-link {
+    display: inline-block;
+    margin: 0 30px 25px;
+    color: #67e8f9;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    color: #a78bfa;
+    transform: translateX(-4px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .form-body {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .buttons {
+        grid-column: 1;
+        flex-direction: column;
+    }
+
+    .update-btn,
+    .clear-btn {
+        width: 100%;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 22px;
+    }
+}
     </style>
 </head>
 
